@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HostelHub - Hostel Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --gray: #95a5a6;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+        }
+
+        nav ul li a i {
+            margin-right: 5px;
+        }
+
+        nav ul li a:hover {
+            color: var(--secondary);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn i {
+            margin-right: 5px;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 1px solid white;
+        }
+
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .btn-danger {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.85), rgba(44, 62, 80, 0.85)), url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            color: #7f8c8d;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Rooms Section */
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .room-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .room-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .room-img {
+            height: 200px;
+            background-color: #ddd;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .room-info {
+            padding: 1.5rem;
+        }
+
+        .room-info h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .room-price {
+            color: var(--secondary);
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .room-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 1rem;
+        }
+
+        .feature {
+            background: var(--light);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        .room-status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .available {
+            background-color: var(--success);
+            color: white;
+        }
+
+        .occupied {
+            background-color: var(--accent);
+            color: white;
+        }
+
+        /* Dashboard Styles */
+        .dashboard {
+            display: none;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        .dashboard.active {
+            display: block;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--light);
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: #7f8c8d;
+            font-weight: 500;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-bottom: 2rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            background-color: var(--light);
+            font-weight: 600;
+        }
+
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+
+        /* Forms */
+        .form-container {
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            padding: 2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+            margin-bottom: 2rem;
+        }
+
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            border-bottom: 3px solid var(--secondary);
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary);
+            color: white;
+            padding: 3rem 0 1.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column ul li a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: white;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 4px;
+            color: white;
+            font-weight: 500;
+            z-index: 1001;
+            display: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .notification.success {
+            background-color: var(--success);
+        }
+
+        .notification.error {
+            background-color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo"><i class="fas fa-bed"></i>Hostel<span>Hub</span></a>
+            <nav>
+                <ul>
+                    <li><a href="#home"><i class="fas fa-home"></i>Home</a></li>
+                    <li><a href="#rooms"><i class="fas fa-door-open"></i>Rooms</a></li>
+                    <li><a href="#booking"><i class="fas fa-calendar-check"></i>Booking</a></li>
+                    <li><a href="#dashboard"><i class="fas fa-tachometer-alt"></i>Dashboard</a></li>
+                    <li><a href="#about"><i class="fas fa-info-circle"></i>About</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn btn-secondary" id="loginBtn"><i class="fas fa-sign-in-alt"></i>Login</button>
+                <button class="btn btn-primary" id="registerBtn"><i class="fas fa-user-plus"></i>Register</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Comfortable & Affordable Hostel Accommodation</h1>
+            <p>Find the perfect room for your stay with our modern hostel management system. Book easily, manage efficiently.</p>
+            <button class="btn btn-primary" id="bookNowBtn"><i class="fas fa-calendar-plus"></i>Book Now</button>
+        </div>
+    </section>
+
+    <!-- Rooms Section -->
+    <section id="rooms">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Rooms</h2>
+                <p>Choose from our variety of comfortable and well-equipped rooms</p>
+            </div>
+            <div class="rooms-grid" id="roomsContainer">
+                <!-- Rooms will be dynamically added here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Section -->
+    <section id="booking">
+        <div class="container">
+            <div class="section-title">
+                <h2>Book a Room</h2>
+                <p>Fill out the form below to reserve your room</p>
+            </div>
+            <div class="form-container">
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label for="fullName"><i class="fas fa-user"></i> Full Name</label>
+                        <input type="text" id="fullName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone"><i class="fas fa-phone"></i> Phone Number</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="roomType"><i class="fas fa-bed"></i> Room Type</label>
+                        <select id="roomType" required>
+                            <option value="">Select Room Type</option>
+                            <option value="single">Single Room</option>
+                            <option value="double">Double Room</option>
+                            <option value="dorm">Dormitory</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="checkIn"><i class="fas fa-calendar-day"></i> Check-in Date</label>
+                        <input type="date" id="checkIn" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="checkOut"><i class="fas fa-calendar-day"></i> Check-out Date</label>
+                        <input type="date" id="checkOut" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="guests"><i class="fas fa-users"></i> Number of Guests</label>
+                        <input type="number" id="guests" min="1" max="4" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Book Now</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Admin Dashboard -->
+    <section id="dashboard">
+        <div class="container">
+            <div class="section-title">
+                <h2>Admin Dashboard</h2>
+                <p>Manage your hostel efficiently with our dashboard</p>
+            </div>
+            
+            <div class="tabs">
+                <div class="tab active" data-tab="overview">Overview</div>
+                <div class="tab" data-tab="rooms">Room Management</div>
+                <div class="tab" data-tab="bookings">Booking Management</div>
+                <div class="tab" data-tab="guests">Guest Management</div>
+            </div>
+            
+            <div class="dashboard" id="adminDashboard">
+                <!-- Overview Tab -->
+                <div class="tab-content active" id="overview-tab">
+                    <div class="dashboard-header">
+                        <h3>Hostel Overview</h3>
+                        <button class="btn btn-primary" id="addRoomBtn"><i class="fas fa-plus"></i> Add New Room</button>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalRooms">12</div>
+                            <div class="stat-label">Total Rooms</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="availableRooms">8</div>
+                            <div class="stat-label">Available Rooms</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="occupiedRooms">4</div>
+                            <div class="stat-label">Occupied Rooms</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" id="totalBookings">24</div>
+                            <div class="stat-label">Total Bookings</div>
+                        </div>
+                    </div>
+                    <h3 style="margin-bottom: 1rem;">Recent Bookings</h3>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>Guest Name</th>
+                                    <th>Room Type</th>
+                                    <th>Check-in</th>
+                                    <th>Check-out</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bookingsTable">
+                                <!-- Bookings will be dynamically added here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Room Management Tab -->
+                <div class="tab-content" id="rooms-tab">
+                    <div class="dashboard-header">
+                        <h3>Room Management</h3>
+                        <button class="btn btn-primary" id="addRoomBtn2"><i class="fas fa-plus"></i> Add New Room</button>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Room No.</th>
+                                    <th>Type</th>
+                                    <th>Price</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="roomsManagementTable">
+                                <!-- Rooms will be dynamically added here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Booking Management Tab -->
+                <div class="tab-content" id="bookings-tab">
+                    <div class="dashboard-header">
+                        <h3>Booking Management</h3>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Booking ID</th>
+                                    <th>Guest Name</th>
+                                    <th>Room</th>
+                                    <th>Check-in</th>
+                                    <th>Check-out</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="bookingsManagementTable">
+                                <!-- Bookings will be dynamically added here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Guest Management Tab -->
+                <div class="tab-content" id="guests-tab">
+                    <div class="dashboard-header">
+                        <h3>Guest Management</h3>
+                    </div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Guest ID</th>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Phone</th>
+                                    <th>Current Stay</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="guestsTable">
+                                <!-- Guests will be dynamically added here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>HostelHub</h3>
+                    <p>Providing comfortable and affordable accommodation with modern management solutions.</p>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#rooms">Rooms</a></li>
+                        <li><a href="#booking">Booking</a></li>
+                        <li><a href="#dashboard">Dashboard</a></li>
+                        <li><a href="#about">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i>ITM sls baroda university. </li>
+                        <li><i class="fas fa-envelope"></i> shubham-shukla-cse-student@itmbu.ac.in</li>
+                        <li><i class="fas fa-phone"></i> +91 735 955 9057</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 HostelHub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Login to HostelHub</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="loginEmail">Email</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="loginPassword">Password</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Register for HostelHub</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="regName">Full Name</label>
+                    <input type="text" id="regName" required>
+                </div>
+                <div class="form-group">
+                    <label for="regEmail">Email</label>
+                    <input type="email" id="regEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPhone">Phone Number</label>
+                    <input type="tel" id="regPhone" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Password</label>
+                    <input type="password" id="regPassword" required>
+                </div>
+                <div class="form-group">
+                    <label for="regConfirmPassword">Confirm Password</label>
+                    <input type="password" id="regConfirmPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Register</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+    <script>
+        // Sample data for rooms
+        const rooms = [
+            {
+                id: 1,
+                name: "Single Room",
+                type: "single",
+                price: 50,
+                features: ["WiFi", "Private Bathroom", "Study Desk"],
+                status: "available",
+                image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+            },
+            {
+                id: 2,
+                name: "Double Room",
+                type: "double",
+                price: 80,
+                features: ["WiFi", "Private Bathroom", "TV", "AC"],
+                status: "available",
+                image: "https://images.unsplash.com/photo-1566665797739-1674de7a421a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+            },
+            {
+                id: 3,
+                name: "Dormitory (4 beds)",
+                type: "dorm",
+                price: 25,
+                features: ["WiFi", "Shared Bathroom", "Lockers"],
+                status: "occupied",
+                image: "https://images.unsplash.com/photo-1555854871-d4c0e45bafcc?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+            },
+            {
+                id: 4,
+                name: "Deluxe Single",
+                type: "single",
+                price: 70,
+                features: ["WiFi", "Private Bathroom", "TV", "AC", "Mini Fridge"],
+                status: "available",
+                image: "https://images.unsplash.com/photo-1590490360182-c33d57733427?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+            },
+            {
+                id: 5,
+                name: "Family Room",
+                type: "family",
+                price: 120,
+                features: ["WiFi", "Private Bathroom", "TV", "AC", "Kitchenette"],
+                status: "available",
+                image: "https://images.unsplash.com/photo-1555854871-d4c0e45bafcc?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+            },
+            {
+                id: 6,
+                name: "Premium Double",
+                type: "double",
+                price: 100,
+                features: ["WiFi", "Private Bathroom", "TV", "AC", "Balcony"],
+                status: "occupied",
+                image: "https://images.unsplash.com/photo-1566665797739-1674de7a421a?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80"
+            }
+        ];
+
+        // Sample data for bookings
+        const bookings = [
+            {
+                id: "B001",
+                guestName: "John Doe",
+                roomType: "Single Room",
+                checkIn: "2023-06-15",
+                checkOut: "2023-06-20",
+                status: "Confirmed",
+                amount: "$250"
+            },
+            {
+                id: "B002",
+                guestName: "Jane Smith",
+                roomType: "Double Room",
+                checkIn: "2023-06-18",
+                checkOut: "2023-06-25",
+                status: "Confirmed",
+                amount: "$560"
+            },
+            {
+                id: "B003",
+                guestName: "Robert Johnson",
+                roomType: "Dormitory",
+                checkIn: "2023-06-10",
+                checkOut: "2023-06-17",
+                status: "Completed",
+                amount: "$175"
+            },
+            {
+                id: "B004",
+                guestName: "Emily Davis",
+                roomType: "Deluxe Single",
+                checkIn: "2023-06-22",
+                checkOut: "2023-06-28",
+                status: "Pending",
+                amount: "$420"
+            }
+        ];
+
+        // Sample data for guests
+        const guests = [
+            {
+                id: "G001",
+                name: "John Doe",
+                email: "john.doe@example.com",
+                phone: "+1 234 567 8901",
+                currentStay: "Single Room (B001)"
+            },
+            {
+                id: "G002",
+                name: "Jane Smith",
+                email: "jane.smith@example.com",
+                phone: "+1 234 567 8902",
+                currentStay: "Double Room (B002)"
+            },
+            {
+                id: "G003",
+                name: "Robert Johnson",
+                email: "robert.j@example.com",
+                phone: "+1 234 567 8903",
+                currentStay: "Dormitory (B003)"
+            },
+            {
+                id: "G004",
+                name: "Emily Davis",
+                email: "emily.davis@example.com",
+                phone: "+1 234 567 8904",
+                currentStay: "Deluxe Single (B004)"
+            }
+        ];
+
+        // DOM Elements
+        const roomsContainer = document.getElementById('roomsContainer');
+        const bookingsTable = document.getElementById('bookingsTable');
+        const roomsManagementTable = document.getElementById('roomsManagementTable');
+        const bookingsManagementTable = document.getElementById('bookingsManagementTable');
+        const guestsTable = document.getElementById('guestsTable');
+        const bookingForm = document.getElementById('bookingForm');
+        const adminDashboard = document.getElementById('adminDashboard');
+        const loginBtn = document.getElementById('loginBtn');
+        const registerBtn = document.getElementById('registerBtn');
+        const bookNowBtn = document.getElementById('bookNowBtn');
+        const addRoomBtn = document.getElementById('addRoomBtn');
+        const addRoomBtn2 = document.getElementById('addRoomBtn2');
+        const loginModal = document.getElementById('loginModal');
+        const registerModal = document.getElementById('registerModal');
+        const loginForm = document.getElementById('loginForm');
+        const registerForm = document.getElementById('registerForm');
+        const closeModalButtons = document.querySelectorAll('.close-modal');
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+        const notification = document.getElementById('notification');
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            renderRooms();
+            renderBookings();
+            renderRoomsManagement();
+            renderBookingsManagement();
+            renderGuests();
+            updateStats();
+            
+            // Hide admin dashboard by default
+            adminDashboard.style.display = 'none';
+            
+            // Set minimum date for check-in to today
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('checkIn').min = today;
+        });
+
+        // Render rooms to the page
+        function renderRooms() {
+            roomsContainer.innerHTML = '';
+            
+            rooms.forEach(room => {
+                const roomCard = document.createElement('div');
+                roomCard.className = 'room-card';
+                
+                roomCard.innerHTML = `
+                    <div class="room-img" style="background-image: url('${room.image}')"></div>
+                    <div class="room-info">
+                        <h3>${room.name}</h3>
+                        <div class="room-price">$${room.price}/night</div>
+                        <div class="room-features">
+                            ${room.features.map(feature => `<span class="feature">${feature}</span>`).join('')}
+                        </div>
+                        <div class="room-status ${room.status}">${room.status === 'available' ? 'Available' : 'Occupied'}</div>
+                        <button class="btn btn-primary" ${room.status === 'occupied' ? 'disabled' : ''}>${room.status === 'available' ? 'Book Now' : 'Not Available'}</button>
+                    </div>
+                `;
+                
+                roomsContainer.appendChild(roomCard);
+            });
+        }
+
+        // Render bookings to the admin dashboard
+        function renderBookings() {
+            bookingsTable.innerHTML = '';
+            
+            bookings.forEach(booking => {
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td>${booking.id}</td>
+                    <td>${booking.guestName}</td>
+                    <td>${booking.roomType}</td>
+                    <td>${booking.checkIn}</td>
+                    <td>${booking.checkOut}</td>
+                    <td>${booking.status}</td>
+                `;
+                
+                bookingsTable.appendChild(row);
+            });
+        }
+
+        // Render rooms for management
+        function renderRoomsManagement() {
+            roomsManagementTable.innerHTML = '';
+            
+            rooms.forEach(room => {
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td>${room.id}</td>
+                    <td>${room.name}</td>
+                    <td>$${room.price}/night</td>
+                    <td><span class="room-status ${room.status}">${room.status === 'available' ? 'Available' : 'Occupied'}</span></td>
+                    <td>
+                        <button class="btn btn-primary"><i class="fas fa-edit"></i></button>
+                        <button class="btn btn-danger"><i class="fas fa-trash"></i></button>
+                    </td>
+                `;
+                
+                roomsManagementTable.appendChild(row);
+            });
+        }
+
+        // Render bookings for management
+        function renderBookingsManagement() {
+            bookingsManagementTable.innerHTML = '';
+            
+            bookings.forEach(booking => {
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td>${booking.id}</td>
+                    <td>${booking.guestName}</td>
+                    <td>${booking.roomType}</td>
+                    <td>${booking.checkIn}</td>
+                    <td>${booking.checkOut}</td>
+                    <td>${booking.amount}</td>
+                    <td>${booking.status}</td>
+                    <td>
+                        <button class="btn btn-success"><i class="fas fa-check"></i></button>
+                        <button class="btn btn-danger"><i class="fas fa-times"></i></button>
+                    </td>
+                `;
+                
+                bookingsManagementTable.appendChild(row);
+            });
+        }
+
+        // Render guests for management
+        function renderGuests() {
+            guestsTable.innerHTML = '';
+            
+            guests.forEach(guest => {
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td>${guest.id}</td>
+                    <td>${guest.name}</td>
+                    <td>${guest.email}</td>
+                    <td>${guest.phone}</td>
+                    <td>${guest.currentStay}</td>
+                    <td>
+                        <button class="btn btn-primary"><i class="fas fa-eye"></i></button>
+                        <button class="btn btn-danger"><i class="fas fa-trash"></i></button>
+                    </td>
+                `;
+                
+                guestsTable.appendChild(row);
+            });
+        }
+
+        // Update statistics in the dashboard
+        function updateStats() {
+            const totalRooms = rooms.length;
+            const availableRooms = rooms.filter(room => room.status === 'available').length;
+            const occupiedRooms = totalRooms - availableRooms;
+            const totalBookings = bookings.length;
+            
+            document.getElementById('totalRooms').textContent = totalRooms;
+            document.getElementById('availableRooms').textContent = availableRooms;
+            document.getElementById('occupiedRooms').textContent = occupiedRooms;
+            document.getElementById('totalBookings').textContent = totalBookings;
+        }
+
+        // Handle booking form submission
+        bookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = {
+                fullName: document.getElementById('fullName').value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value,
+                roomType: document.getElementById('roomType').value,
+                checkIn: document.getElementById('checkIn').value,
+                checkOut: document.getElementById('checkOut').value,
+                guests: document.getElementById('guests').value
+            };
+            
+            // In a real application, you would send this data to a server
+            showNotification('Booking submitted successfully! We will contact you shortly.', 'success');
+            bookingForm.reset();
+        });
+
+        // Login button functionality
+        loginBtn.addEventListener('click', function() {
+            loginModal.style.display = 'flex';
+        });
+
+        // Register button functionality
+        registerBtn.addEventListener('click', function() {
+            registerModal.style.display = 'flex';
+        });
+
+        // Book Now button functionality
+        bookNowBtn.addEventListener('click', function() {
+            document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Add Room button functionality
+        addRoomBtn.addEventListener('click', function() {
+            showNotification('Add Room feature would open a form to add a new room in a real application.', 'success');
+        });
+
+        addRoomBtn2.addEventListener('click', function() {
+            showNotification('Add Room feature would open a form to add a new room in a real application.', 'success');
+        });
+
+        // Login form submission
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            // Simple admin check (in a real app, this would be handled by a server)
+            if (email === 'admin@hostelhub.com' && password === 'admin123') {
+                adminDashboard.style.display = 'block';
+                showNotification('Admin login successful!', 'success');
+                loginModal.style.display = 'none';
+                loginForm.reset();
+            } else if (email && password) {
+                showNotification('User login successful!', 'success');
+                loginModal.style.display = 'none';
+                loginForm.reset();
+            } else {
+                showNotification('Please enter valid credentials.', 'error');
+            }
+        });
+
+        // Register form submission
+        registerForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('regName').value;
+            const email = document.getElementById('regEmail').value;
+            const phone = document.getElementById('regPhone').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                showNotification('Passwords do not match!', 'error');
+                return;
+            }
+            
+            // In a real application, you would send this data to a server
+            showNotification('Registration successful! You can now login.', 'success');
+            registerModal.style.display = 'none';
+            registerForm.reset();
+        });
+
+        // Close modal functionality
+        closeModalButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                loginModal.style.display = 'none';
+                registerModal.style.display = 'none';
+            });
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', function(e) {
+            if (e.target === loginModal) {
+                loginModal.style.display = 'none';
+            }
+            if (e.target === registerModal) {
+                registerModal.style.display = 'none';
+            }
+        });
+
+        // Tab functionality
+        tabs.forEach(tab => {
+            tab.addEventListener('click', function() {
+                const tabId = this.getAttribute('data-tab');
+                
+                // Remove active class from all tabs and contents
+                tabs.forEach(t => t.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                // Add active class to current tab and content
+                this.classList.add('active');
+                document.getElementById(`${tabId}-tab`).classList.add('active');
+            });
+        });
+
+        // Show notification
+        function showNotification(message, type) {
+            notification.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.style.display = 'block';
+            
+            setTimeout(() => {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+
+        // Set check-out min date based on check-in date
+        document.getElementById('checkIn').addEventListener('change', function() {
+            const checkInDate = this.value;
+            document.getElementById('checkOut').min = checkInDate;
+            
+            // If check-out date is before check-in date, reset it
+            if (document.getElementById('checkOut').value < checkInDate) {
+                document.getElementById('checkOut').value = '';
+            }
+        });
+    </script>
+</body>
+</html>
